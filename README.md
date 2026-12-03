@@ -360,7 +360,7 @@ Se il terminale è irraggiungibile perché è rimasto in DHCP su una rete che no
 distribuisce indirizzi (cavo diretto, o ripristino di fabbrica), lo si ripesca
 così — risponde **solo** al MAC indicato, quindi non può disturbare il router:
 
-    python bootstrap_dhcp.py 00:22:ca:8c:0b:ff --offri 192.168.0.218 --da 192.168.0.10
+    python bootstrap_dhcp.py 00:11:22:33:44:55 --offri 192.168.0.218 --da 192.168.0.10
 
 ## Come vengono archiviate
 
@@ -399,13 +399,13 @@ Dati letti dal dispositivo, non dalla scatola (comando `cerca-udp`):
 | | |
 |---|---|
 | Modello | `W1CPRO` |
-| Seriale | `0690200024380174` |
+| Seriale | `(quello sull'etichetta del terminale)` |
 | Firmware | `03.52.CT` |
-| MAC | `00:22:ca:8c:0b:ff` |
+| MAC | `00:11:22:33:44:55` |
 | Device No. | 1 |
 
 **Com'era di fabbrica:** DHCP **attivo**, orologio **non impostato** (segnava
-l'anno 2251), modo rete Server sulla 5010, server IP `192.168.0.97` e URL
+l'anno 2251), modo rete Server sulla 5010, server IP `192.168.x.x` e URL
 `www.anviz.com` residui, 1 utente con badge e 3 timbrature di collaudo di
 fabbrica — timbrate con l'orologio sballato, quindi datate 2131 e da considerare
 spazzatura (sono comunque archiviate, non buttate).

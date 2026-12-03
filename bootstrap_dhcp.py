@@ -11,7 +11,7 @@ nessuno distribuisce indirizzi (tipicamente il cavo diretto PC-terminale, o un
 ripristino di fabbrica). Una volta che il terminale risponde, conviene fissargli
 un indirizzo statico e smettere di usare questo script.
 
-    python bootstrap_dhcp.py 00:22:ca:8c:0b:ff --offri 192.168.0.218 --da 192.168.0.10
+    python bootstrap_dhcp.py 00:11:22:33:44:55 --offri 192.168.0.218 --da 192.168.0.10
 
 SICUREZZA: risponde ESCLUSIVAMENTE al MAC indicato sulla riga di comando. Le
 richieste di qualunque altro dispositivo vengono registrate e ignorate, quindi

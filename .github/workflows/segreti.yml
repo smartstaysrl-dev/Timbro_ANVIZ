@@ -1,0 +1,23 @@
+name: Controllo segreti
+
+# Il repository è pubblico: un segreto committato per errore è subito visibile
+# a tutti. gitleaks controlla ogni push e PR (piano correttivo del 03/12/2026).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read   # gitleaks-action legge i commit della PR
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

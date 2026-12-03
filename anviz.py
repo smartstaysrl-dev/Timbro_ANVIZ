@@ -1267,7 +1267,7 @@ def main(argv=None) -> int:
 
     sp = sub.add_parser("imposta-ip",
                         help="assegna un IP statico via UDP conoscendo il MAC")
-    sp.add_argument("mac", help="MAC del terminale, es. 00:22:ca:8c:0b:ff")
+    sp.add_argument("mac", help="MAC del terminale, es. 00:11:22:33:44:55")
     sp.add_argument("ip")
     sp.add_argument("--maschera", default="255.255.255.0")
     sp.add_argument("--gateway", default="0.0.0.0")
