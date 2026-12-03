@@ -10,3 +10,11 @@ guida/_finto.db*
 pacchetto/
 guida/_guida.html
 docs/*.pdf
+
+# Piano correttivo 03/12/2026: repository pubblico, i segreti restano fuori
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
