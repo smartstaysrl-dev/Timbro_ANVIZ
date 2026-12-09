@@ -160,6 +160,11 @@ CAPITOLI = [
  "Il motivo è obbligatorio. Senza, fra sei mesi nessuno sa più perché quel "
  "giorno è cambiato, e davanti a una contestazione è l'unica cosa che conta.",
 
+ "Sopra la tastiera ci sono i motivi più comuni, in azzurro: «Dimenticanza», "
+ "«Ritardo», «Anticipo» quando si aggiunge, «Doppia timbratura» o «Errore» "
+ "quando si annulla. Un tocco li scrive nella casella; si può aggiungere "
+ "altro, poi si preme «Conferma».",
+
  "# L'uscita dopo mezzanotte",
  "Quando si sceglie l'ora, in cima c'è il giorno a cui va la timbratura. Sotto "
  "c'è la casella «Dopo la mezzanotte»: un'uscita dimenticata alle 00:35 "

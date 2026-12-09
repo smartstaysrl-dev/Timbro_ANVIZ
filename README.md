@@ -108,6 +108,8 @@ Dettagli in *Il grafico non inventa ore*, più sotto.
 
 **Rettifiche tracciate.** Una timbratura dimenticata si aggiunge, una sbagliata
 si annulla — sempre con motivo e autore. Il dato grezzo non viene mai toccato.
+I motivi frequenti (Dimenticanza, Ritardo, Anticipo, Doppia timbratura, Errore)
+sono tasti sopra la tastiera: scrivono nella casella, non confermano.
 L'ora si sceglie col giorno di lavoro scritto in cima e la casella «dopo la
 mezzanotte» (spuntata da sola sotto l'inizio della giornata): prima, da
 Timbrature, l'uscita delle 00:35 della cena del 20 finiva il 20 alle 00:35,

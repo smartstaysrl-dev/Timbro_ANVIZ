@@ -234,7 +234,8 @@ class Dialogo(tk.Toplevel):
 class TastieraTouch(Dialogo):
     RIGHE = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
 
-    def __init__(self, padre, titolo, iniziale="", mascherata=False):
+    def __init__(self, padre, titolo, iniziale="", mascherata=False,
+                 suggerimenti=()):
         super().__init__(padre, titolo)
         self.mascherata = mascherata
         self.maiuscolo = True
@@ -245,6 +246,16 @@ class TastieraTouch(Dialogo):
                  insertbackground=TESTO,
                  show="•" if mascherata else "").pack(
             fill="x", padx=24, ipady=12, pady=(0, 14))
+        if suggerimenti:
+            # Le risposte di tutti i giorni a un tocco. Scrivono nella casella
+            # e basta: si puo' aggiungere altro prima di confermare.
+            rapidi = tk.Frame(self, bg=BG)
+            rapidi.pack(padx=16, pady=(0, 10))
+            for testo in suggerimenti:
+                Bottone(rapidi, testo, lambda t=testo: self.variabile.set(t),
+                        colore=BLU, colore_testo=BG, font=F_NORMALE,
+                        altezza=56, larghezza=max(150, 14 * len(testo) + 40)
+                        ).pack(side="left", padx=4)
         tasti = tk.Frame(self, bg=BG)
         tasti.pack(padx=16, pady=(0, 10))
         self.tasti_lettera = []
@@ -288,8 +299,9 @@ class TastieraTouch(Dialogo):
         self.destroy()
 
     @staticmethod
-    def chiedi(padre, titolo, iniziale="", mascherata=False):
-        return TastieraTouch(padre, titolo, iniziale, mascherata).concludi()
+    def chiedi(padre, titolo, iniziale="", mascherata=False, suggerimenti=()):
+        return TastieraTouch(padre, titolo, iniziale, mascherata,
+                             suggerimenti).concludi()
 
 
 class TastierinoNumerico(Dialogo):

@@ -175,13 +175,22 @@ def data_lunga(d: dt.date) -> str:
     return f"{GIORNI[d.weekday()]} {d.day} {MESI[d.month]} {d.year}"
 
 
-def data_ora(testo: str) -> str:
+def data_ora(testo: str, giorno: bool = False) -> str:
     """Un istante dell'archivio (2026-11-01 11:03:..) come lo si legge qui:
-    01/11/2026 11:03:27. Se non e' leggibile lo si mostra com'e'."""
+    01/11/2026 11:03:27, oppure con giorno=True «dom 01/11/2026 11:03:27».
+    Se non e' leggibile lo si mostra com'e'."""
     try:
-        return f"{dt.datetime.fromisoformat(testo):%d/%m/%Y %H:%M:%S}"
+        quando = dt.datetime.fromisoformat(testo)
     except (TypeError, ValueError):
         return str(testo)[:19]
+    testo = f"{quando:%d/%m/%Y %H:%M:%S}"
+    return f"{GIORNI[quando.weekday()][:3]} {testo}" if giorno else testo
+
+
+# I motivi piu' frequenti, un tocco nella tastiera del «Perche'?».
+MOTIVI_AGGIUNTA = ("Dimenticanza", "Ritardo", "Anticipo")
+MOTIVI_ANNULLO = ("Doppia timbratura", "Errore")
+MOTIVI_CORREZIONE = ("Ora sbagliata", "Ritardo", "Anticipo")
 
 
 # Se la configurazione risulta illeggibile, il file rotto viene messo da parte
@@ -1825,7 +1834,8 @@ class DettaglioGiornata(Dialogo):
                               [("Entrata", "entrata"), ("Uscita", "uscita")])
         if verso is None:
             return
-        motivo = TastieraTouch.chiedi(self, "Perche' la aggiungi?")
+        motivo = TastieraTouch.chiedi(self, "Perche' la aggiungi?",
+                                      suggerimenti=MOTIVI_AGGIUNTA)
         if not motivo:
             Avviso.mostra(self, "Serve il motivo",
                           "Ogni correzione deve restare spiegata: senza motivo "
@@ -1876,7 +1886,8 @@ class DettaglioGiornata(Dialogo):
                 f"contata.\n\nResta comunque in archivio: si annulla il "
                 f"conteggio, non il dato."):
             return
-        motivo = TastieraTouch.chiedi(self, "Perche' la annulli?")
+        motivo = TastieraTouch.chiedi(self, "Perche' la annulli?",
+                                      suggerimenti=MOTIVI_ANNULLO)
         if not motivo:
             return
         db = apri_archivio(self.app.cfg["archivio"])
@@ -3431,9 +3442,10 @@ class SchermataTimbrature(Schermata):
             riga = tk.Frame(self.lista.interno, bg=CARD)
             riga.pack(fill="x", pady=2, padx=8, ipady=10)
             pezzi = [
-                tk.Label(riga, text=data_ora(quando), bg=CARD, fg=colore,
+                tk.Label(riga, text=data_ora(quando, giorno=True), bg=CARD,
+                         fg=colore,
                          font=F_MONO + (("overstrike",) if annullata else ()),
-                         width=20, anchor="w"),
+                         width=24, anchor="w"),
                 tk.Label(riga, text=self.nomi.get(codice, f"Utente {codice}")
                          + (f"   ·   {motivo}" if motivo else ""), bg=CARD,
                          fg=colore, font=F_NORMALE, anchor="w"),
@@ -3503,7 +3515,7 @@ class SchermataTimbrature(Schermata):
                 ("Entrata", "entrata"), ("Uscita", "uscita")])
             if nuovo_verso is None:
                 return
-        motivo = self._motivo("Perche' la correggi?")
+        motivo = self._motivo("Perche' la correggi?", MOTIVI_CORREZIONE)
         if not motivo:
             return
         db = apri_archivio(self.app.cfg["archivio"])
@@ -3552,7 +3564,7 @@ class SchermataTimbrature(Schermata):
             ("Entrata", "entrata"), ("Uscita", "uscita")])
         if verso is None:
             return
-        motivo = self._motivo("Perche' la aggiungi?")
+        motivo = self._motivo("Perche' la aggiungi?", MOTIVI_AGGIUNTA)
         if not motivo:
             return
         db = apri_archivio(self.app.cfg["archivio"])
@@ -3564,8 +3576,8 @@ class SchermataTimbrature(Schermata):
             db.close()
         self._fatto()
 
-    def _motivo(self, titolo):
-        motivo = TastieraTouch.chiedi(self, titolo)
+    def _motivo(self, titolo, suggerimenti=()):
+        motivo = TastieraTouch.chiedi(self, titolo, suggerimenti=suggerimenti)
         if not motivo:
             Avviso.mostra(self, "Serve il motivo",
                           "Ogni correzione deve restare spiegata: senza motivo "
